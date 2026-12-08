@@ -45,4 +45,5 @@ open up you local host and port
 ```bash
 dvc init
 dvc repro
+dvc dag
 ```
