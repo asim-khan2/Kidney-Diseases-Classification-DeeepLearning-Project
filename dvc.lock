@@ -97,8 +97,8 @@ stages:
       size: 580
     - path: src/cnnClassifier/pipeline/stage04_model_evaluation.py
       hash: md5
-      md5: cd3e5d777b99f0cfe6336ba8cf6a0e23
-      size: 879
+      md5: 993603210dc61ac0a77a4728f9e242e0
+      size: 877
     params:
       params.yaml:
         BATCH_SIZE: 16
