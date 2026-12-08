@@ -41,3 +41,8 @@ python app.py
 ```bash
 open up you local host and port
 ```
+# DVC command
+```bash
+dvc init
+dvc repro
+```
