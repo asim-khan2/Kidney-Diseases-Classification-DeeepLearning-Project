@@ -2,3 +2,4 @@ kidney/
 logs/
 __pycache__
 artifacts/*
+mlruns/

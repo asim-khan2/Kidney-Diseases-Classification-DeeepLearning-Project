@@ -1,6 +1,7 @@
 from cnnClassifier.pipeline.stage01_data_ingestion import DataIngestionTrainingPipeline
 from cnnClassifier.pipeline.stage02_prepare_base_model import PrepareBaseModelPipeline
 from cnnClassifier.pipeline.stage03_model_training import ModelTrainingPipeline
+from cnnClassifier.pipeline.stage04_model_evaluation import EvaluationPipeline
 from cnnClassifier import logger
 
 
@@ -37,4 +38,15 @@ try:
     logger.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<<<<")
 except Exception as e:
     logger.exception(e)
+    raise e
+
+STAGE_NAME = "Evaluation stage"
+
+try:
+    logger.info(f"*************************")
+    logger.info(f">>>>>>> stage {STAGE_NAME} started  <<<<<<<<< ")
+    obj = EvaluationPipeline()
+    obj.main()
+    logger.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<<<<")
+except Exception as e:
     raise e
