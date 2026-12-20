@@ -1,0 +1,25 @@
+# Virtual environment
+kidney/
+venv/
+.venv/
+
+# Git & DVC cache/metadata
+.git/
+.github/
+.gitignore
+.dvc/
+.dvcignore
+
+# Research notebooks & logs
+research/
+*.ipynb
+logs/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local & editor files
+.vscode/
+.env
+README.md
