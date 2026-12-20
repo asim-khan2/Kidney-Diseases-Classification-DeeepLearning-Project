@@ -10,20 +10,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy requirements first (for better Docker caching)
-COPY requirements.txt .
-
-# Install Python dependencies without cache to keep image smaller
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy the rest of the project files (your .dockerignore will skip kidney/, .git/, etc.)
+# Copy all project files (your .dockerignore will skip kidney/, .git/, etc.)
 COPY . .
 
-# Install your local src/cnnClassifier package so imports work cleanly
-RUN pip install --no-cache-dir -e .
+# Install Python dependencies AND your local package (via -e . in requirements.txt)
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Expose the port Flask runs on
 EXPOSE 8080
 
-# Start the Flask app 
+# Start the Flask app
 CMD ["python", "app.py"]
